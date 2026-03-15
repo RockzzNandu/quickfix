@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Plumber Services - QuickFix Services</title>
+
+<script src="https://cdn.tailwindcss.com"></script>
+
+</head>
+
+<body class="bg-gray-100">
+
+<!-- Header -->
+<header class="bg-blue-600 text-white text-center p-6">
+<h1 class="text-3xl font-bold">Plumber Services</h1>
+<p class="text-lg">Find the best plumbers near you!</p>
+</header>
+
+
+<!-- Staff Section -->
+<section class="py-10 px-5">
+
+<h2 class="text-2xl font-bold text-center">
+Plumber Services Staff
+</h2>
+
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mt-6">
+
+
+<!-- Plumber 1 -->
+<div class="p-4 bg-white rounded-lg shadow-md text-center">
+
+<img src="https://via.placeholder.com/100"
+class="mx-auto rounded-full mb-3">
+
+<h3 class="text-lg font-bold">Suresh Mehta</h3>
+
+<p class="text-gray-600">🚰 Plumber</p>
+
+<p class="text-sm text-gray-500">Experience: 10 Years</p>
+
+<p class="text-sm text-gray-500">📍 Location: Chennai</p>
+
+<p class="text-sm text-gray-500">📞 Contact: +91 9876543299</p>
+
+<button onclick="openBooking('Suresh Mehta')"
+class="mt-3 bg-green-600 text-white px-4 py-2 rounded-lg">
+
+Book Service
+
+</button>
+
+</div>
+
+
+<!-- Plumber 2 -->
+<div class="p-4 bg-white rounded-lg shadow-md text-center">
+
+<img src="https://via.placeholder.com/100"
+class="mx-auto rounded-full mb-3">
+
+<h3 class="text-lg font-bold">Anil Kumar</h3>
+
+<p class="text-gray-600">🚰 Plumber</p>
+
+<p class="text-sm text-gray-500">Experience: 7 Years</p>
+
+<p class="text-sm text-gray-500">📍 Location: Hyderabad</p>
+
+<p class="text-sm text-gray-500">📞 Contact: +91 9988776622</p>
+
+<button onclick="openBooking('Anil Kumar')"
+class="mt-3 bg-green-600 text-white px-4 py-2 rounded-lg">
+
+Book Service
+
+</button>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- Booking Modal -->
+
+<div id="bookingModal"
+class="hidden fixed inset-0 bg-black bg-opacity-70 flex justify-center items-center">
+
+<div class="bg-white p-6 rounded-lg w-96">
+
+<h2 class="text-xl font-bold mb-4">
+Confirm Booking
+</h2>
+
+<form id="bookingForm">
+
+<input type="hidden" id="plumber">
+
+<input
+type="text"
+id="customer"
+placeholder="Your Name"
+class="w-full border p-2 mb-3 rounded"
+required>
+
+<input
+type="tel"
+id="phone"
+placeholder="Phone Number"
+maxlength="10"
+class="w-full border p-2 mb-3 rounded"
+required>
+
+<input
+type="date"
+id="date"
+class="w-full border p-2 mb-3 rounded"
+required>
+
+<button
+type="submit"
+class="bg-blue-600 text-white w-full py-2 rounded">
+
+Confirm Booking
+
+</button>
+
+</form>
+
+<button
+onclick="closeBooking()"
+class="mt-3 text-red-500 w-full">
+
+Cancel
+
+</button>
+
+</div>
+
+</div>
+
+
+<!-- Back to Home -->
+
+<div class="text-center mt-8 mb-10">
+
+<a href="index.html"
+class="bg-blue-600 text-white px-6 py-2 rounded-lg font-semibold">
+
+Back to Home
+
+</a>
+
+</div>
+
+
+<!-- JavaScript -->
+
+<script>
+
+function openBooking(plumber){
+
+document.getElementById("bookingModal").classList.remove("hidden");
+
+document.getElementById("plumber").value = plumber;
+
+}
+
+function closeBooking(){
+
+document.getElementById("bookingModal").classList.add("hidden");
+
+}
+
+document.getElementById("bookingForm").addEventListener("submit",function(e){
+
+e.preventDefault();
+
+let name = document.getElementById("customer").value.trim();
+let phone = document.getElementById("phone").value.trim();
+let plumber = document.getElementById("plumber").value;
+
+
+// Name validation
+if(name === ""){
+alert("Please enter your name");
+return;
+}
+
+
+// Phone validation
+let phonePattern = /^[0-9]{10}$/;
+
+if(!phonePattern.test(phone)){
+alert("Please enter a valid 10 digit phone number");
+return;
+}
+
+
+// Booking confirmation
+alert("✅ Booking Confirmed!\n\nCustomer: " + name + "\nPlumber: " + plumber);
+
+
+// Reset form
+document.getElementById("bookingForm").reset();
+
+
+// Close modal
+closeBooking();
+
+});
+
+</script>
+
+</body>
+</html>
